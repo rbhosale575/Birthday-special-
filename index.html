@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <style>
+        body { 
+            background-color: #000; 
+            color: #0f0; 
+            font-family: 'Courier New', monospace; 
+            margin: 0; 
+            padding: 0;
+            overflow: hidden; 
+            height: 100vh;
+            width: 100vw;
+        }
+        #bg-emojis {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        #terminal { 
+            position: relative;
+            z-index: 10;
+            padding: 20px; 
+            font-size: 16px; /* Mobile ke liye perfect size */
+            line-height: 1.6;
+            height: 90vh;
+            overflow-y: auto;
+            /* Yeh lines text ko chipakne se rokengi */
+            white-space: pre-wrap; 
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .cursor { display: inline-block; width: 8px; height: 16px; background: #0f0; animation: blink 1s infinite; vertical-align: middle; }
+        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+        
+        .sticker { 
+            position: absolute; 
+            font-size: 35px; 
+            animation: moveUp 7s linear infinite;
+            filter: drop-shadow(0 0 10px #ff0055);
+            opacity: 0.3;
+        }
+        @keyframes moveUp {
+            0% { transform: translateY(110vh); }
+            100% { transform: translateY(-20vh); }
+        }
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 100; color: #0f0; font-size: 18px; text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="overlay">FILE: LOVE_CONFESSION.EXE<br>STATUS: ENCRYPTED<br><br>[ CLICK TO DECRYPT ]</div>
+    <div id="bg-emojis"></div>
+
+    <div id="terminal">
+        <span id="text"></span><span class="cursor"></span>
+    </div>
+
+    <script>
+        // Maine text ke beech me spaces badha diye hain taaki wo saaf dikhe
+        const message = "> DATE: Aug 13, 2023 💖\n> STATUS: 2+ Years Together\n> TARGET: My Baccha 🐣😚\n> --------------------------------\n\n> HAPPY BIRTHDAY BACCHA! 🎂🥳\n\n> Hum 13 Aug 2023 ko mile the aur aaj 17 Jan 2026 hai. 2 saal se zyada ho gaya hum saath hain!\n\n> Ye long distance humein kabhi nahi tod sakta. Bhale hi hum aaj tak mile nahi, par humne hamesha ek dusre ka saath diya hai. Bahut jald hum milenge baccha, ye mera waada hai.\n\n> Maana hamare beech jhagde hote hain, baat band hoti hai, par hamara pyar itna gehra hai ki hum zyada der dur nahi reh paate.\n\n> Baccha, main bata nahi sakta main tujhse kitna pyar karta hoon! Tu mera sab kuch hai. Please kabhi mujhe chhod kar mat jaana, mujhe apni poori life tere saath bitani hai.\n\n> Tujhe ghar ki 'BADI BAHU' bana kar lana hai, aur phir hamare nanhe-munne chotu-chotu bache honge! 💗\n\n> Maine tere saath hi apna poora future dekha hai. I miss you so so much! Uuuuuumuahhhhhh! 😚😚😚😚😚😚😚😚😚😚😚😚😚😚😚😚😚😚";
+
+        let i = 0;
+        const textElement = document.getElementById("text");
+        const terminal = document.getElementById("terminal");
+
+        function type() {
+            if (i < message.length) {
+                textElement.innerText += message.charAt(i);
+                i++;
+                // Yeh automatic scroll karega taaki naya text dikhta rahe
+                terminal.scrollTop = terminal.scrollHeight; 
+                setTimeout(type, 50);
+            }
+        }
+
+        function createSticker() {
+            const stickers = ['❤️', '💖', '😘', '🌹', '✨'];
+            const s = document.createElement('div');
+            s.className = 'sticker';
+            s.innerText = stickers[Math.floor(Math.random() * stickers.length)];
+            s.style.left = Math.random() * 85 + "vw";
+            document.getElementById('bg-emojis').appendChild(s);
+            setTimeout(() => s.remove(), 7000);
+        }
+
+        document.getElementById('overlay').onclick = function() {
+            this.style.display = 'none';
+            document.getElementById('bgMusic').play();
+            setInterval(createSticker, 600);
+            type();
+        };
+    </script>
+</body>
+</html>
